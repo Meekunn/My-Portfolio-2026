@@ -107,7 +107,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-white mb-1 text-sm md:text-base">Email</h4>
-                  <a href="mailto:alex.johnson@example.com" className="text-purple-400 hover:text-purple-300 text-sm md:text-base">
+                  <a href="mailto:orofinadedamola@example.com" className="text-purple-400 hover:text-purple-300 text-sm md:text-base">
                     orofinadedamola@gmail.com
                   </a>
                 </div>
@@ -124,7 +124,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-white mb-1 text-sm md:text-base">Location</h4>
-                  <p className="text-gray-400 text-sm lg:text-base">Lagos, Nigeria</p>
+                  <p className="text-gray-400 text-sm lg:text-base">Budapest, Hungary</p>
                 </div>
               </motion.div>
             </div>
@@ -183,7 +183,7 @@ export function Contact() {
                   </div>
                 </motion.a>
                 <motion.a
-                  href="https://twitter.com/mee_kunn/"
+                  href="https://x.com/mee_kunn/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-full backdrop-blur-lg border border-white/20 bg-transparent shadow-lg hover:shadow-[0_25px_50px_-12px_rgba(255,255,255,0.5)] active:scale-95 active:rotate-0 transition-all duration-300 ease-out cursor-pointer hover:border-white/30 hover:bg-gradient-to-tr hover:from-white/10 hover:to-black/40 group relative overflow-hidden flex items-center justify-center"

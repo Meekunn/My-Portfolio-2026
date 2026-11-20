@@ -6,10 +6,11 @@ import { SplitText } from 'gsap/SplitText';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import AnimatedSplitText from './reusables/AnimatedSplitText';
 import ProfileImage from "@/assets/profile-image.png"
+import resumeUrl from '@/assets/AdedamolaAyomikunOrofin_Resume.pdf?url';
 import { SvgAnim1, SvgAnim2, SvgAnim3, SvgAnim6 } from './reusables/SvgAnim';
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
-import { PiCaretDownBold } from "react-icons/pi";
+import { PiArrowSquareOutBold, PiCaretDownBold } from "react-icons/pi";
 import "@/styles/styles.css";
 import { scrollToSection } from '@/lib/utils';
 import { useIsLargeScreen } from '@/hooks/use-is-large-screen';
@@ -117,7 +118,7 @@ const Hero = () => {
                 y: { duration: 0.5, delay: 0.8 } 
               }} 
               className="text-lg md:text-2xl text-gray-300 font-semibold leading-relaxed">
-              Frontend Developer & Aspiring AI/CV Research Engineer
+              Software Engineer | AI/CV Research Engineer
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }} 
@@ -127,12 +128,11 @@ const Hero = () => {
                 y: { duration: 0.5, delay: 1.2 } 
                 }} 
               className="text-sm md:text-lg text-gray-400 max-w-xl leading-relaxed">
-              Building beautiful, intuitive web experiences and exploring the frontiers of 
-              artificial intelligence and computer vision.
+              I enjoy building thoughtful digital experiences and exploring how machines learn to see and understand the world. Currently pursuing an Erasmus Mundus Master's in Artificial Intelligence for Image Processing and Computer Vision.
             </motion.p>
 
             <div
-              className="flex flex-wrap items-center gap-4"
+              className="relative z-30 flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <motion.button 
                 onClick={() => scrollToSection('projects')}
@@ -151,8 +151,8 @@ const Hero = () => {
                 <span className="text-white relative z-10 text-sm md:text-base">View Projects</span>
               </motion.button>
 
-              <motion.button
-                onClick={() => scrollToSection('contact')}
+              <motion.a
+                href={resumeUrl}
                 className="group relative px-6 py-4 md:px-8 bg-white/10 backdrop-blur-md text-white rounded-full font-semibold border-2 border-white/20 shadow-2xl overflow-hidden contact-button"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -163,9 +163,16 @@ const Hero = () => {
                 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Résumé (opens in a new tab)"
               >
-                <span className="relative z-10 text-sm md:text-base">Contact Me</span>
-              </motion.button>
+                <span className="relative z-10 flex items-center gap-2 text-sm md:text-base">
+                  <PiArrowSquareOutBold aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  View Résumé
+                </span>
+                
+              </motion.a>
             </div>
 
             <div

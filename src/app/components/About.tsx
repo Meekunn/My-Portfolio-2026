@@ -79,7 +79,7 @@ export function About() {
               transition={{ duration: 0.7, ease: "easeOut", delay: 0.6 }}
               className="text-xl md:text-3xl font-bold mb-6 text-white shadow-sm"
             >
-              Passionate About Technology & Innovation
+              A Little About Me
             </motion.h3>
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <motion.p
@@ -89,7 +89,9 @@ export function About() {
                 variants={textVariants}
                 className="text-sm md:text-base"
               >
-                I'm a frontend developer with real experience building cloud-based tools and scalable web applications using React and TypeScript. My background is in Information and Communication Engineering — I graduated First Class with a thesis on real-time facial recognition — and that foundation shapes how I think about the things I build. I care about clean code, intuitive interfaces, and products that actually work well for the people using them.
+                I'm a Software Engineer with a background in Information and Communication Engineering from the Federal University of Technology, Akure, where I graduated with First Class Honours (4.77/5.00) and was recognized as the Best Female Graduating Student in the Faculty of Engineering. 
+                I've also worked professionally as a frontend developer at Doprax and Prunedge, building web applications and cloud-based tools. 
+                These experiences have shaped how I approach problem-solving, from writing clean, maintainable code to building products that are both functional and intuitive.              
               </motion.p>
               <motion.p
                 custom={1.5}
@@ -98,7 +100,10 @@ export function About() {
                 variants={textVariants}
                 className="text-sm md:text-base"
               >
-                These days, I'm deepening my path into AI and Computer Vision — particularly transfer learning, model generalization, biometric recognition systems, and getting deep learning models out into the real world. I'm also drawn to medical imaging and the possibilities that open up when Immersive/Extended Reality (XR) meets intelligent systems. It's a gradual process, and I'm enjoying the journey.
+                I'm currently pursuing an Erasmus Mundus Joint Master's in Artificial Intelligence for Image Processing and Computer Vision (IPCVai), studying across Hungary, Spain, and France. 
+                My interests lie in Computer Vision, representation learning, and model generalization, particularly how intelligent systems can perform reliably in real-world environments. 
+                I'm also fascinated by the intersection of Computer Vision and human-computer interaction, especially how machines can better understand human expressions, emotions, and behaviors to support more emotionally aware and responsive technologies. 
+                I enjoy exploring how research ideas translate into practical applications, and I'm always excited to keep learning, experimenting, and building meaningful solutions.
               </motion.p>
               <motion.p
                 custom={2}
@@ -107,12 +112,40 @@ export function About() {
                 variants={textVariants}
                 className="text-sm md:text-base"
               >
-                When I'm not coding, I'm picking up Spanish and French, playing Scrabble, iMessage games, or spending time on CODM. I'm a curious person by nature, and that curiosity tends to follow me everywhere.
+                Outside of coding and research, I enjoy learning new languages (currently Spanish and French), playing Scrabble, iMessage games, and occasionally CODM. 
+                I'm also learning to step outside my comfort zone, meet new people, and embrace new experiences. 
+                I'm naturally curious and love discovering new things, whether it's something tech-related or completely random!
               </motion.p>
             </div>
           </div>
 
           <div className="space-y-8 min-w-0">
+                        <motion.div 
+              initial={{ opacity: 0, y: 80 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: isLargeScreen ? 1.0 : 2.4, ease: "easeIn" }}
+              className="bg-black/50 p-4 sm:p-8 rounded-2xl border border-purple-500/20 shadow-xl hover:shadow-purple-500/20 transition-all overflow-hidden"
+            >
+              <h4 className="text-lg md:text-xl font-bold mb-4 text-white flex items-center gap-2">
+                <LuBrain className="w-5 h-5 text-purple-400" />
+                AI & Computer Vision
+              </h4>
+              <div className="overflow-hidden">
+                <InfiniteMovingCards
+                  items={skills.ai}
+                  direction="right"
+                  speed="normal"
+                />
+              </div>
+              <div className="overflow-hidden mt-2">
+                <InfiniteMovingCards
+                  items={skills.cv}
+                  direction="left"
+                  speed="normal"
+                />
+              </div>               
+            </motion.div>
+
             <motion.div 
               initial={{ opacity: 0, y: 80 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -136,35 +169,7 @@ export function About() {
                   direction="left"
                   speed="normal"
                 />
-              </div>
-             
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 80 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: isLargeScreen ? 1.0 : 2.4, ease: "easeIn" }}
-              className="bg-black/50 p-4 sm:p-8 rounded-2xl border border-purple-500/20 shadow-xl hover:shadow-purple-500/20 transition-all overflow-hidden"
-            >
-              <h4 className="text-lg md:text-xl font-bold mb-4 text-white flex items-center gap-2">
-                <LuBrain className="w-5 h-5 text-purple-400" />
-                AI & Computer Vision
-              </h4>
-              <div className="overflow-hidden">
-                <InfiniteMovingCards
-                  items={skills.ai}
-                  direction="right"
-                  speed="normal"
-                />
-              </div>
-              <div className="overflow-hidden mt-2">
-                <InfiniteMovingCards
-                  items={skills.cv}
-                  direction="left"
-                  speed="normal"
-                />
-              </div>
-               
+              </div>             
             </motion.div>
           </div>
         </div>

@@ -9,7 +9,7 @@ import { aiProjects, webProjects } from '@/lib/projects';
 export function Projects() {
   const projectPageRef = useRef(null);
   const isInView = useInView(projectPageRef, { once: true, amount: 0.1 });
-  const [activeTab, setActiveTab] = useState<'web' | 'ai'>('web');
+  const [activeTab, setActiveTab] = useState<'web' | 'ai'>('ai');
 
   return (
     <section id="projects" className="py-24 bg-gradient-to-b from-black to-gray-900 relative overflow-hidden">
@@ -59,31 +59,6 @@ export function Projects() {
           className="flex flex-row justify-center gap-4 mb-12"
         >
           <button
-            onClick={() => setActiveTab('web')}
-            className={`relative px-8 py-3 rounded-full font-semibold transition-all ${
-              activeTab === 'web'
-                ? 'text-white'
-                : 'text-gray-400 hover:text-purple-400'
-            }`}
-          >
-            <span className="hidden md:flex relative z-10 items-center gap-2 text-sm md:text-base ">
-              <BsGlobe2 className="w-5 h-5" />
-              Web Development
-            </span>
-            <span className="flex md:hidden relative z-10 items-center gap-2 text-sm md:text-base">
-              <BsGlobe2 className="w-5 h-5" />
-              Web
-            </span>
-            {activeTab === 'web' && (
-              <motion.div
-                layoutId="activeTab"
-                className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full shadow-lg"
-                transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-              />
-            )}
-          </button>
-          
-          <button
             onClick={() => setActiveTab('ai')}
             className={`relative px-8 py-3 rounded-full font-semibold transition-all ${
               activeTab === 'ai'
@@ -107,6 +82,31 @@ export function Projects() {
               />
             )}
           </button>
+          
+          <button
+            onClick={() => setActiveTab('web')}
+            className={`relative px-8 py-3 rounded-full font-semibold transition-all ${
+              activeTab === 'web'
+                ? 'text-white'
+                : 'text-gray-400 hover:text-purple-400'
+            }`}
+          >
+            <span className="hidden md:flex relative z-10 items-center gap-2 text-sm md:text-base ">
+              <BsGlobe2 className="w-5 h-5" />
+              Web Development
+            </span>
+            <span className="flex md:hidden relative z-10 items-center gap-2 text-sm md:text-base">
+              <BsGlobe2 className="w-5 h-5" />
+              Web
+            </span>
+            {activeTab === 'web' && (
+              <motion.div
+                layoutId="activeTab"
+                className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full shadow-lg"
+                transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+              />
+            )}
+          </button>          
         </motion.div>
 
        <motion.div
