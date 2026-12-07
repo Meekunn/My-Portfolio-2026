@@ -126,6 +126,12 @@ export const NavItems = ({ items, className, onItemClick, activeSection }: NavIt
       )}
     >
       {items.map((item, idx) => {
+        if (!item.link.startsWith("#")) {
+          return <a key={item.link} href={item.link}
+            className="relative rounded-full px-4 py-2 text-neutral-300 hover:bg-purple-500 hover:text-white">
+            {item.name}
+          </a>;
+        }
         const sectionId = item.link.substring(1);
         const isActive = activeSection === sectionId;
         
@@ -233,11 +239,10 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <X className="text-white" onClick={onClick} />
-  ) : (
-    <Menu className="text-white" onClick={onClick} />
-  );
+  return <button type="button" className="p-2 text-white" aria-expanded={isOpen}
+    aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={onClick}>
+    {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+  </button>;
 };
 
 export const NavbarLogo = () => {
