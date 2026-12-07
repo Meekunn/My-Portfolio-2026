@@ -30,6 +30,7 @@ const NavBar = () => {
       name: "Contact",
       link: "#contact",
     },
+    { name: "Journal", link: "/journal" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -37,7 +38,7 @@ const NavBar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map(item => item.link.substring(1));
+      const sections = navItems.filter(item => item.link.startsWith("#")).map(item => item.link.substring(1));
       const scrollPosition = window.scrollY + 200; // Offset for better detection
 
       for (const section of sections) {
@@ -82,6 +83,10 @@ const NavBar = () => {
             onClose={() => setIsMobileMenuOpen(false)}
           >
             {navItems.map((item, idx) => {
+              if (!item.link.startsWith("#")) {
+                return <a key={item.link} href={item.link} className="text-neutral-300"
+                  onClick={() => setIsMobileMenuOpen(false)}>{item.name}</a>;
+              }
               const sectionId = item.link.substring(1);
               const isActive = activeSection === sectionId;
               return (

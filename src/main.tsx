@@ -1,7 +1,9 @@
+import { createRoot } from "react-dom/client";
+import "./styles/index.css";
 
-  import { createRoot } from "react-dom/client";
-  import App from "@/app/App";
-  import "./styles/index.css";
-
-  createRoot(document.getElementById("root")!).render(<App />);
-  
+const root = createRoot(document.getElementById("root")!);
+if (/^\/journal(?:\/|$)/.test(window.location.pathname)) {
+  void import("./journal/Journal").then(({ default: Journal }) => root.render(<Journal />));
+} else if (window.location.pathname === "/") {
+  void import("./app/App").then(({ default: App }) => root.render(<App />));
+}

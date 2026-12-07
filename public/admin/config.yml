@@ -1,0 +1,54 @@
+backend:
+  name: github
+  repo: Meekunn/My-Portfolio-2026
+  branch: main
+  auth_endpoint: api/journal-auth
+  open_authoring: false
+publish_mode: editorial_workflow
+media_folder: public/journal-images
+public_folder: /journal-images
+collections:
+  - name: journal
+    label: Journal stories
+    label_singular: Journal story
+    folder: src/content/journal
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    preview_path: "journal/{{fields.slug}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: URL slug
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']
+        hint: Keep this stable once the story is published.
+      - { label: Description, name: description, widget: text }
+      - label: Publication date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: Category
+        name: category
+        widget: select
+        options: [Life Abroad, Tech & Learning, Personal Reflections, Travel & Culture, Random Discoveries]
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Cover image, name: coverImage, widget: image, required: false }
+      - label: Cover image alternative text
+        name: coverImageAlt
+        widget: string
+        required: false
+        hint: Required by the site build when a cover is supplied.
+      - { label: Cover image caption, name: coverImageCaption, widget: string, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - label: Exclude from the website
+        name: draft
+        widget: boolean
+        default: false
+        hint: Use Workflow drafts for unpublished writing. This flag excludes a file already on the publication branch from new site builds.
+      - { label: Body, name: body, widget: markdown, sanitize_preview: true }
