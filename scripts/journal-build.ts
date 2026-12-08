@@ -187,6 +187,12 @@ export function journalBuild(siteUrl: string, samples: boolean): Plugin {
       if (!published) return;
       const articles = published;
       const template = readFileSync(join(output, "index.html"), "utf8");
+      if (siteUrl) {
+        const homepage = escape(new URL("/", siteUrl).href);
+        writeFileSync(join(output, "index.html"), template.replace("</head>", () =>
+          `  <link rel="canonical" href="${homepage}">\n    <meta property="og:url" content="${homepage}">\n  </head>`
+        ));
+      }
       renameSync(join(output, "admin", "index.html"), join(output, "admin.html"));
       mkdirSync(join(output, "journal"), { recursive: true });
       writeFileSync(join(output, "journal.html"), page(template, siteUrl));
