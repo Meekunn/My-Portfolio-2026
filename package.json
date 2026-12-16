@@ -7,7 +7,7 @@
     "build": "vite build",
     "dev": "vite --host",
     "preview": "vite preview",
-    "test:journal": "node scripts/journal-auth.test.js"
+    "test:journal": "node --test --test-isolation=none scripts/journal-auth.test.js scripts/journal-build.test.js"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

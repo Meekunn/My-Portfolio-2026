@@ -201,23 +201,12 @@ export function journalBuild(siteUrl: string, samples: boolean): Plugin {
       }
       writeFileSync(join(output, "404.html"), page(template, siteUrl, undefined, true));
 
-      // Vite copies public assets wholesale. Remove journal media unused by published content.
-      for (const folder of ["journal-images", "journal-sample-images"]) {
-        const directory = join(output, folder);
-        if (!existsSync(directory)) continue;
-        const used = new Set(articles.flatMap(({ body, coverImage }) => [
-          coverImage,
-          ...Array.from(body.matchAll(/\/journal-(?:sample-)?images\/[\w%./-]+/gi), match => match[0]),
-        ]).filter(Boolean).map(path => {
-          try { return decodeURIComponent(path!); } catch { return path; }
-        }));
-        for (const entry of readdirSync(directory, { recursive: true, withFileTypes: true })) {
-          if (!entry.isFile()) continue;
-          const file = join(entry.parentPath, entry.name);
-          const url = file.slice(output.length).replaceAll("\\", "/");
-          if (!used.has(url) && !used.has(siteUrl + url)) rmSync(file);
-        }
-      }
+      // Vite copies journal uploads from public/. Strip only legacy sample media.
+      rmSync(join(output, "journal-sample-images"), {
+        recursive: true,
+        force: true,
+      });
+
       if (siteUrl) {
         const links = ["/", "/journal", ...articles.filter(article => !article.sample).map(articlePath)];
         writeFileSync(join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${links.map(path => `  <url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join("\n")}\n</urlset>\n`);
