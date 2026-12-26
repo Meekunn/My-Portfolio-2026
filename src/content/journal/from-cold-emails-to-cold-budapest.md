@@ -7,6 +7,7 @@ description: From cold-emailing professors in Nigeria to surviving the cold in
 date: 2026-12-26
 category: Personal Reflections
 coverImage: /journal-images/img_3888.jpeg
+coverImageAlt: Window seat view
 featured: false
 draft: false
 ---
