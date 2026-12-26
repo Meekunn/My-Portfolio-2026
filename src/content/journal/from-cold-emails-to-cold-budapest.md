@@ -8,7 +8,7 @@ date: 2026-12-26
 category: Personal Reflections
 coverImage: /journal-images/img_3888.jpeg
 coverImageAlt: Window seat view
-featured: false
+featured: true
 draft: false
 ---
 What a beautiful way to end the year — reflecting on how something that was once a prayer is now my everyday reality.
