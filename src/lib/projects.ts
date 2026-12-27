@@ -14,6 +14,7 @@ import Pca from "@/assets/projects/pca.png";
 import FreshCheck from "@/assets/projects/fresh-check.png";
 import Portfolio2 from "@/assets/projects/portfolio-2.png";
 import TipEase from "@/assets/projects/tipease.png";
+import KalmanTracking from "@/assets/projects/kalman-visual-tracking.png"
 
 export const webProjects = [
   {
@@ -107,6 +108,26 @@ export const webProjects = [
 export const aiProjects = [
   {
     id: 0.5,
+    title: "Kalman Visual Tracking",
+    description:
+      "An experimental study of single- and multi-object pedestrian tracking using Kalman filtering, Mahalanobis gating, and Hungarian assignment. Investigates how covariance tuning and reduced observation frequencies affect tracking accuracy and robustness on the MOT17 dataset.",
+    image: KalmanTracking,
+    tags: [
+      "Python",
+      "NumPy",
+      "SciPy",
+      "OpenCV",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn",
+      "MOTMetrics",
+      "Google Colab",
+    ],
+    github: "https://github.com/Meekunn/Kalman-Visual-Tracking",
+    // demo: "https://example.com",
+  },
+  {
+    id: 0.75,
     title: "Face Recognition App",
     description:
       "A React and Flask-based attendance system using facial recognition for accurate, secure, and non-invasive tracking. Integrated MySQL and a custom-trained YOLOv10-N model for face detection.",
@@ -130,7 +151,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 0.75,
+    id: 1.0,
     title: "PathMNIST Interpretability",
     description:
       "This project explores model interpretability on the PathMNIST dataset by visualizing how ResNet (CNN) and Vision Transformer (ViT) models make decisions. Grad-CAM is used to highlight important regions in CNN predictions, while attention maps are visualized to understand how ViTs focus on different image regions, enabling a comparison of interpretability across architectures.",
@@ -150,7 +171,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 1.0,
+    id: 1.25,
     title: "PathMNIST Foundation Models",
     description:
       "This compares the performance of CNNs, ResNet, and Vision Transformers (ViT) on the PathMNIST medical image dataset. The project focuses on training, evaluation, and error analysis using confusion matrices to understand class-wise behavior and architectural differences.",
@@ -167,7 +188,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 1.25,
+    id: 1.5,
     title: "PCA Reconstruction",
     description:
       "The project applies PCA to reduce and reconstruct both normal and spectral images. It studies information redundancy, evaluates reconstruction quality with error metrics, and visualizes results to see how well PCA preserves important image information.",
@@ -177,7 +198,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 1.5,
+    id: 1.75,
     title: "FreshCheck",
     description:
       "An AI-powered computer vision system that detects fruit ripeness stages and provides storage recommendations to reduce food waste. Built with YOLOv8 and trained on 20,000+ images, achieving 99.19% accuracy on banana classification and 98.62% accuracy on tomato classification.",
@@ -198,7 +219,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 1.75,
+    id: 2,
     title: "Digit Recognizer – CNN",
     description:
       "Developed a Convolutional Neural Network (CNN) for MNIST digit classification, achieving higher accuracy than the ANN baseline. The project highlights feature extraction with convolutional layers, preprocessing with OpenCV, and interactive prediction capabilities.",
@@ -215,7 +236,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 2,
+    id: 2.25,
     title: "Digit Recognizer – ANN",
     description:
       "Built a digit recognition model using a simple Artificial Neural Network (ANN) trained on the MNIST dataset. The project demonstrates basic neural network architecture, data preprocessing, and model evaluation for handwritten digit classification.",
@@ -232,7 +253,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 2.25,
+    id: 2.5,
     title: "Feature-Rich Text Editor",
     description:
       "Developed a text editor that offers a user-friendly interface and a wide range of functionalities for editing and manipulating text. The features implemented include Text Editing, Formatting Options, File Management, and Encoding Support.",
@@ -242,7 +263,7 @@ export const aiProjects = [
     // demo: "https://example.com",
   },
   {
-    id: 2.5,
+    id: 2.75,
     title: "Smart Room/Vault Monitoring System.",
     description:
       "An Arduino-based project that utilizes an LED, an ultrasonic sensor, and a temperature sensor. The project involves controlling the LED, reading data from the sensors, and transmitting the collected data to a computer through the Arduino's serial port. Additionally, a QT application is developed to read the data from the serial port and display it in real-time on a graphical user interface (GUI).",
